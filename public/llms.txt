@@ -29,3 +29,4 @@ Aliasgar Lakkadghat is a software engineer based in Mumbai, India. He currently 
 ## Engineering Articles
 - **Demystifying Modern Web SEO: From Canonicals to llms.txt and Rich Schemas**: https://www.imalibtw.in/writing/demystifying-modern-web-seo
 - **MerchID: Building a QR-Powered Digital Identity Platform for Committee Members**: https://www.imalibtw.in/writing/merchid-qr-identity-platform
+- **Docker from Scratch: Architecture, Volumes, Networking, and Multi-Stage Builds**: https://www.imalibtw.in/writing/docker-from-fundamentals-to-production

@@ -49,13 +49,25 @@ export default function NavigationBar() {
       </Link>
 
       {/* Navigation and Mode Toggle */}
-      <div className="flex items-center gap-6">
-        <ul className="hidden lg:flex space-x-2 items-center">
+      <div className="flex items-center gap-4">
+        <ul className="hidden lg:flex space-x-1.5 items-center">
           {navItems.map((item) => (
             <li key={item.name}>
               <NavButton linkTo={item.linkTo}>{item.name}</NavButton>
             </li>
           ))}
+          <li>
+            <Link
+              to="/hire"
+              className={`font-mono text-xs uppercase tracking-wider font-black px-3.5 py-1.5 border-2 border-foreground transition-all duration-150 select-none rounded-none block text-center ${
+                location.pathname === "/hire"
+                  ? "bg-foreground text-background shadow-[2px_2px_0px_0px_#ff6633]"
+                  : "bg-[#ff6633] text-black shadow-[2px_2px_0px_0px_var(--foreground)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_var(--foreground)] active:translate-x-0 active:translate-y-0 active:shadow-none"
+              }`}
+            >
+              Hire Me
+            </Link>
+          </li>
         </ul>
 
         {/* Desktop Mode Toggle */}
@@ -78,12 +90,23 @@ export default function NavigationBar() {
 
       {/* Mobile Dropdown Menu */}
       {isOpen && (
-        <div className="absolute top-[60px] left-0 w-full bg-background border-b-4 border-foreground flex flex-col items-stretch py-4 px-6 gap-2 z-10 transition-all duration-300 shadow-[0_4px_0px_0px_var(--foreground)] md:hidden">
+        <div className="absolute top-[60px] left-0 w-full bg-background border-b-4 border-foreground flex flex-col items-stretch py-4 px-6 gap-2 z-10 transition-all duration-300 shadow-[0_4px_0px_0px_var(--foreground)] lg:hidden">
           {navItems.map((item) => (
             <NavButton onClick={toggleMenu} key={item.name} linkTo={item.linkTo}>
               {item.name}
             </NavButton>
           ))}
+          <Link
+            to="/hire"
+            onClick={toggleMenu}
+            className={`mt-1 font-mono text-xs uppercase tracking-wider font-black px-3.5 py-2 border-2 border-foreground transition-all duration-150 select-none rounded-none block text-center ${
+              location.pathname === "/hire"
+                ? "bg-foreground text-background shadow-[2px_2px_0px_0px_#ff6633]"
+                : "bg-[#ff6633] text-black shadow-[2px_2px_0px_0px_var(--foreground)]"
+            }`}
+          >
+            Hire Me
+          </Link>
         </div>
       )}
     </nav>

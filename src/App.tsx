@@ -14,6 +14,7 @@ import Contact from "./components/Contact/ContactSection";
 import ProjectCaseStudy from "./components/Projects/ProjectCaseStudy";
 import BlogPostPage from "./components/Blogs/BlogPostPage";
 import WritingPage from "./components/Blogs/WritingPage";
+import HirePage from "./components/Hire/HirePage";
 import TerminalModal from "./components/Terminal/TerminalModal";
 
 import SEO, { SITE_URL } from "./components/SEO/SEO";
@@ -47,6 +48,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudy />} />
+          <Route path="/hire" element={<HirePage />} />
           <Route path="/writing" element={<WritingPage />} />
           <Route path="/writing/:slug" element={<BlogPostPage />} />
           <Route path="/blog/:slug" element={<BlogPostPage />} />

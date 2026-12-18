@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiMinimize2, FiMaximize2, FiX } from "react-icons/fi";
 import { projectsData } from "@/data/projectsData";
 import { getAllBlogs } from "@/lib/blogs";
+import { playKeyTick, playPaperSnap } from "@/lib/sound";
 
 const ASCII_LOGO = `
   $$$$$$\  $$\       $$$$$$\  $$$$$$\   $$$$$$\   $$$$$$\   $$$$$$\  $$$$$$$\\ 
@@ -17,16 +19,41 @@ const ASCII_LOGO = `
 interface HistoryItem {
   id: string;
   command: string;
+  promptLabel?: string;
   output: React.ReactNode;
 }
 
+type WizardStep = "name" | "projectType" | "budget" | "details";
+
+interface WizardDraft {
+  name: string;
+  projectType: string;
+  budget: string;
+  details: string;
+}
+
+const WIZARD_PROMPTS: Record<WizardStep, string> = {
+  name: "wizard:name >",
+  projectType: "wizard:type >",
+  budget: "wizard:budget >",
+  details: "wizard:brief >",
+};
+
 export default function TerminalModal() {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false);
   const [inputVal, setInputVal] = useState("");
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [isMaximized, setIsMaximized] = useState(false);
+  const [wizardStep, setWizardStep] = useState<WizardStep | null>(null);
+  const [wizardDraft, setWizardDraft] = useState<WizardDraft>({
+    name: "",
+    projectType: "",
+    budget: "",
+    details: "",
+  });
 
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -41,7 +68,149 @@ export default function TerminalModal() {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [history, isOpen]);
 
+  const pushHistory = (
+    command: string,
+    output: React.ReactNode,
+    promptLabel?: string
+  ) => {
+    setHistory((prev) => [
+      ...prev,
+      {
+        id: Math.random().toString(36).substring(7),
+        command,
+        promptLabel,
+        output,
+      },
+    ]);
+  };
+
+  const handleWizardInput = (rawInput: string) => {
+    if (!wizardStep) return;
+    const val = rawInput.trim();
+    const promptLabel = WIZARD_PROMPTS[wizardStep];
+
+    if (val.toLowerCase() === "cancel" || val.toLowerCase() === "exit") {
+      setWizardStep(null);
+      pushHistory(
+        rawInput || "(cancelled)",
+        <p className="text-zinc-400 text-xs">
+          Project wizard cancelled. Type <span className="text-emerald-400 font-bold">&apos;hire&apos;</span> to open the Hire page anytime.
+        </p>,
+        promptLabel
+      );
+      setInputVal("");
+      return;
+    }
+
+    if (wizardStep === "name") {
+      if (!val) {
+        pushHistory(
+          "(empty)",
+          <p className="text-amber-400 text-xs">Please enter your name (or type &apos;cancel&apos;).</p>,
+          promptLabel
+        );
+        setInputVal("");
+        return;
+      }
+      setWizardDraft((d) => ({ ...d, name: val }));
+      setWizardStep("projectType");
+      pushHistory(
+        val,
+        <p className="text-emerald-300 text-xs">
+          &gt; What are we building? <span className="text-zinc-400">(e.g. Website, Online Store, Web App, AI Bot)</span>
+        </p>,
+        promptLabel
+      );
+      setInputVal("");
+      return;
+    }
+
+    if (wizardStep === "projectType") {
+      const nextType = val || "Website / Web App";
+      setWizardDraft((d) => ({ ...d, projectType: nextType }));
+      setWizardStep("budget");
+      pushHistory(
+        nextType,
+        <p className="text-emerald-300 text-xs">
+          &gt; Rough budget? <span className="text-zinc-400">(optional — press Enter to skip, e.g. INR 20k-30k or USD 1,000)</span>
+        </p>,
+        promptLabel
+      );
+      setInputVal("");
+      return;
+    }
+
+    if (wizardStep === "budget") {
+      setWizardDraft((d) => ({ ...d, budget: val }));
+      setWizardStep("details");
+      pushHistory(
+        val || "(skipped)",
+        <p className="text-emerald-300 text-xs">
+          &gt; Short summary of your project &amp; timeline:
+        </p>,
+        promptLabel
+      );
+      setInputVal("");
+      return;
+    }
+
+    if (wizardStep === "details") {
+      const finalDraft: WizardDraft = {
+        ...wizardDraft,
+        details: val || "(Will share details on a quick call.)",
+      };
+      const subject = encodeURIComponent(
+        `Project Enquiry: ${finalDraft.projectType} — ${finalDraft.name}`
+      );
+      const bodyLines = [
+        `Hi Aliasgar,`,
+        ``,
+        `I'd like to discuss a project with you.`,
+        ``,
+        `Name: ${finalDraft.name}`,
+        `Project Type: ${finalDraft.projectType}`,
+        finalDraft.budget ? `Budget: ${finalDraft.budget}` : null,
+        ``,
+        `Project Details:`,
+        finalDraft.details,
+        ``,
+        `Sent via imalibtw.in CLI wizard`,
+      ].filter((l): l is string => l !== null);
+      const mailtoHref = `mailto:ali280306@gmail.com?subject=${subject}&body=${encodeURIComponent(
+        bodyLines.join("\n")
+      )}`;
+
+      playPaperSnap();
+      window.location.href = mailtoHref;
+      setWizardStep(null);
+      pushHistory(
+        val || "(none)",
+        <div className="space-y-1.5 text-xs text-zinc-300 border-l-2 border-emerald-400 pl-3 py-1">
+          <p className="text-emerald-400 font-bold">✓ Project brief compiled — opening your mail app!</p>
+          <p className="text-zinc-400">
+            Name: <span className="text-zinc-200">{finalDraft.name}</span> · Type:{" "}
+            <span className="text-zinc-200">{finalDraft.projectType}</span>
+            {finalDraft.budget ? ` · Budget: ${finalDraft.budget}` : ""}
+          </p>
+          <p>
+            Didn&apos;t open?{" "}
+            <a href={mailtoHref} className="text-emerald-400 underline font-bold">
+              Click here to open pre-filled email ↗
+            </a>
+          </p>
+        </div>,
+        promptLabel
+      );
+      setInputVal("");
+    }
+  };
+
   const handleCommand = (rawCmd: string) => {
+    if (wizardStep) {
+      handleWizardInput(rawCmd);
+      return;
+    }
+
     const cmd = rawCmd.trim().toLowerCase().replace(/\s+/g, " ");
     if (!cmd) return;
 
@@ -60,6 +229,8 @@ export default function TerminalModal() {
               <div><span className="text-emerald-300 font-bold">skills</span> - Tech stack</div>
               <div><span className="text-emerald-300 font-bold">projects</span> - View case studies</div>
               <div><span className="text-emerald-300 font-bold">writing</span> - Read articles</div>
+              <div><span className="text-emerald-300 font-bold">hire</span> - Open Hire page</div>
+              <div><span className="text-emerald-300 font-bold">hire --wizard</span> - CLI brief</div>
               <div><span className="text-emerald-300 font-bold">contact</span> - Email & contact</div>
               <div><span className="text-emerald-300 font-bold">socials</span> - GitHub & LinkedIn</div>
               <div><span className="text-emerald-300 font-bold">resume</span> - View resume</div>
@@ -164,6 +335,33 @@ export default function TerminalModal() {
         );
         break;
 
+      case "hire":
+        navigate("/hire");
+        output = (
+          <div className="space-y-1 text-xs text-zinc-300">
+            <p className="text-emerald-400 font-bold">→ Navigating to /hire...</p>
+            <p className="text-zinc-400">
+              Tip: Run <span className="text-emerald-300 font-bold">hire --wizard</span> to send a project brief right from this terminal.
+            </p>
+          </div>
+        );
+        break;
+
+      case "hire --wizard":
+      case "start-project":
+      case "wizard":
+        setWizardDraft({ name: "", projectType: "", budget: "", details: "" });
+        setWizardStep("name");
+        output = (
+          <div className="space-y-1 text-xs text-zinc-300">
+            <p className="text-emerald-400 font-bold">
+              Interactive Project Enquiry Wizard (type &apos;cancel&apos; to exit)
+            </p>
+            <p className="text-emerald-300">&gt; What&apos;s your name?</p>
+          </div>
+        );
+        break;
+
       case "git clone contact-info":
         navigator.clipboard?.writeText("ali280306@gmail.com").catch(() => {});
         output = (
@@ -197,11 +395,13 @@ export default function TerminalModal() {
       case "clear":
       case "cls":
         setHistory([]);
+        setWizardStep(null);
         setInputVal("");
         return;
 
       case "exit":
       case "quit":
+        setWizardStep(null);
         setIsOpen(false);
         setInputVal("");
         return;
@@ -234,12 +434,14 @@ export default function TerminalModal() {
     if (e.key === "Enter") {
       handleCommand(inputVal);
     } else if (e.key === "ArrowUp") {
+      if (wizardStep) return;
       e.preventDefault();
       if (commandHistory.length === 0) return;
       const nextIdx = historyIndex === null ? commandHistory.length - 1 : Math.max(0, historyIndex - 1);
       setHistoryIndex(nextIdx);
       setInputVal(commandHistory[nextIdx]);
     } else if (e.key === "ArrowDown") {
+      if (wizardStep) return;
       e.preventDefault();
       if (historyIndex === null) return;
       if (historyIndex + 1 < commandHistory.length) {
@@ -250,6 +452,8 @@ export default function TerminalModal() {
         setHistoryIndex(null);
         setInputVal("");
       }
+    } else if (e.key.length === 1 || e.key === "Backspace") {
+      playKeyTick();
     }
   };
 
@@ -342,7 +546,9 @@ export default function TerminalModal() {
               {history.map((item) => (
                 <div key={item.id} className="space-y-1.5">
                   <div className="flex items-center gap-2 text-zinc-300">
-                    <span className="text-emerald-400 font-bold">~/portfolio $</span>
+                    <span className="text-emerald-400 font-bold">
+                      {item.promptLabel || "~/portfolio $"}
+                    </span>
                     <span className="font-medium text-zinc-100">{item.command}</span>
                   </div>
                   <div className="pl-4">{item.output}</div>
@@ -351,7 +557,9 @@ export default function TerminalModal() {
 
               {/* Active Prompt Input */}
               <div className="flex items-center gap-2 pt-1">
-                <span className="text-emerald-400 font-bold shrink-0">~/portfolio $</span>
+                <span className="text-emerald-400 font-bold shrink-0">
+                  {wizardStep ? WIZARD_PROMPTS[wizardStep] : "~/portfolio $"}
+                </span>
                 <input
                   ref={inputRef}
                   type="text"

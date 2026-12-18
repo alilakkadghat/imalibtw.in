@@ -16,6 +16,7 @@ import BlogPostPage from "./components/Blogs/BlogPostPage";
 import WritingPage from "./components/Blogs/WritingPage";
 import HirePage from "./components/Hire/HirePage";
 import TerminalModal from "./components/Terminal/TerminalModal";
+import ScrollRuler from "./components/ui/ScrollRuler";
 
 import SEO, { SITE_URL } from "./components/SEO/SEO";
 
@@ -45,6 +46,7 @@ function App() {
     <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
       <BrowserRouter>
         <NavigationBar />
+        <ScrollRuler />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects/:slug" element={<ProjectCaseStudy />} />

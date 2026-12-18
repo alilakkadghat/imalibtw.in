@@ -19,6 +19,13 @@ import {
 import SEO, { SITE_URL } from "@/components/SEO/SEO";
 import FadeIn from "@/components/ui/FadeIn";
 import {
+  KineticMarquee,
+  MagneticPreview,
+  ScrollProcessPipeline,
+  ServiceBentoGrid,
+  StampIn,
+} from "@/components/Hire/HireMotionPrimitives";
+import {
   HIRE_CATEGORIES,
   HIRE_EMAIL,
   HIRE_FAQS,
@@ -227,7 +234,7 @@ export default function HirePage() {
 
       <div className="max-w-6xl mx-auto px-5 sm:px-8 md:px-10 space-y-24">
         {/* ==================== HERO SECTION ==================== */}
-        <section className="space-y-10">
+        <section id="hire-hero" className="space-y-10">
           <FadeIn>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left Copy Column */}
@@ -310,20 +317,18 @@ export default function HirePage() {
                       </button>
                     </div>
 
-                    {/* Preview Image */}
-                    <div
-                      className="relative aspect-[16/10] bg-muted/40 overflow-hidden cursor-pointer group"
+                    {/* Preview Image with Magnetic Cursor Pill */}
+                    <MagneticPreview
+                      label="ZOOM PREVIEW ↗"
                       onClick={() => setLightboxProject(currentSlide)}
+                      className="aspect-[16/10] bg-muted/40"
                     >
                       <img
                         src={currentSlide.image}
                         alt={`${currentSlide.title} preview`}
                         className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                      <div className="absolute bottom-3 right-3 bg-card/95 border-2 border-foreground px-2.5 py-1 font-mono text-[10px] font-black uppercase shadow-[2px_2px_0px_0px_var(--foreground)] opacity-0 group-hover:opacity-100 transition-opacity">
-                        Click to enlarge ↗
-                      </div>
-                    </div>
+                    </MagneticPreview>
 
                     {/* Showcase Controls Footer */}
                     <div className="flex items-center justify-between gap-3 px-4 py-3 border-t-3 border-foreground bg-card font-mono">
@@ -391,36 +396,16 @@ export default function HirePage() {
             </div>
           </FadeIn>
 
-          {/* A -> Z Capabilities Strip */}
-          <FadeIn delay={0.1}>
-            <div className="border-y-3 border-foreground bg-card px-4 py-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[11px] sm:text-xs font-black tracking-widest uppercase">
-              <span className="px-2 py-0.5 bg-[#ff6633] text-black border-2 border-foreground">
-                A → Z
-              </span>
-              <span>DOMAIN</span>
-              <span className="text-muted-foreground">·</span>
-              <span>DESIGN</span>
-              <span className="text-muted-foreground">·</span>
-              <span>BUILD</span>
-              <span className="text-muted-foreground">·</span>
-              <span>HOSTING</span>
-              <span className="text-muted-foreground">·</span>
-              <span>AI WORKFLOWS</span>
-              <span className="text-muted-foreground">·</span>
-              <span>SEO</span>
-              <span className="text-muted-foreground">·</span>
-              <span>MAINTENANCE</span>
-            </div>
-          </FadeIn>
+          {/* Infinite Kinetic Capabilities Marquee */}
+          <StampIn delay={0.08}>
+            <KineticMarquee />
+          </StampIn>
 
-          {/* 4-Column Proof Stats Strip */}
-          <FadeIn delay={0.15}>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {HIRE_STATS.map((stat) => (
-                <div
-                  key={stat.value}
-                  className="bg-card border-3 border-foreground p-5 shadow-[5px_5px_0px_0px_var(--foreground)] flex flex-col justify-between"
-                >
+          {/* 4-Column Proof Stats Strip with Tactile Stamp Physics */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {HIRE_STATS.map((stat, idx) => (
+              <StampIn key={stat.value} delay={idx * 0.06}>
+                <div className="h-full bg-card border-3 border-foreground p-5 shadow-[5px_5px_0px_0px_var(--foreground)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[7px_7px_0px_0px_#ff6633] transition-all flex flex-col justify-between">
                   <div className="font-mono text-3xl sm:text-4xl font-black text-foreground tracking-tight">
                     {stat.value}
                   </div>
@@ -428,9 +413,9 @@ export default function HirePage() {
                     {stat.label}
                   </p>
                 </div>
-              ))}
-            </div>
-          </FadeIn>
+              </StampIn>
+            ))}
+          </div>
         </section>
 
         {/* ==================== 01 SELECTED WORK ==================== */}
@@ -486,7 +471,7 @@ export default function HirePage() {
           {/* Project Catalog Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {filteredProjects.map((project, index) => (
-              <FadeIn key={project.slug} delay={index * 0.05}>
+              <StampIn key={project.slug} delay={(index % 2) * 0.06}>
                 <article className="h-full bg-card border-3 border-foreground shadow-[6px_6px_0px_0px_var(--foreground)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[8px_8px_0px_0px_var(--foreground)] transition-all flex flex-col overflow-hidden">
                   {/* Top Browser Bar / Preview */}
                   {project.image ? (
@@ -504,9 +489,10 @@ export default function HirePage() {
                           <FiArrowUpRight className="size-3" />
                         </button>
                       </div>
-                      <div
-                        className="aspect-[16/9] overflow-hidden cursor-pointer group"
+                      <MagneticPreview
+                        label="ZOOM PREVIEW ↗"
                         onClick={() => setLightboxProject(project)}
+                        className="aspect-[16/9]"
                       >
                         <img
                           src={project.image}
@@ -514,7 +500,7 @@ export default function HirePage() {
                           loading="lazy"
                           className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         />
-                      </div>
+                      </MagneticPreview>
                     </div>
                   ) : (
                     <div className="border-b-3 border-foreground bg-foreground text-background p-5 font-mono flex flex-col justify-between min-h-[175px]">
@@ -603,7 +589,7 @@ export default function HirePage() {
                     </div>
                   </div>
                 </article>
-              </FadeIn>
+              </StampIn>
             ))}
           </div>
         </section>
@@ -701,31 +687,8 @@ export default function HirePage() {
             </div>
           </FadeIn>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {HIRE_SERVICES.map((service, index) => (
-              <FadeIn key={service.title} delay={(index % 4) * 0.05}>
-                <div className="h-full bg-card border-3 border-foreground p-6 shadow-[5px_5px_0px_0px_var(--foreground)] flex flex-col justify-between gap-4">
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="text-xl font-black tracking-tight text-foreground">
-                        {service.title}
-                      </h3>
-                      <span className="font-mono text-xs font-black text-muted-foreground">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="pt-3 border-t-2 border-dashed border-foreground/25 font-mono text-xs font-bold text-foreground/85 leading-snug">
-                    — {service.proof}
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-          </div>
+          {/* Asymmetric Bento Services Grid with Mini-UI Widgets */}
+          <ServiceBentoGrid services={HIRE_SERVICES} />
         </section>
 
         {/* ==================== 04 PROCESS ==================== */}
@@ -745,25 +708,9 @@ export default function HirePage() {
           </FadeIn>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* 5 Steps */}
-            <div className="lg:col-span-8 space-y-4">
-              {HIRE_PROCESS.map((item, index) => (
-                <FadeIn key={item.step} delay={index * 0.05}>
-                  <div className="bg-card border-3 border-foreground p-5 sm:p-6 shadow-[5px_5px_0px_0px_var(--foreground)] flex items-start gap-4 sm:gap-5">
-                    <div className="font-mono text-sm sm:text-base font-black px-2.5 py-1.5 border-2 border-foreground bg-foreground text-background shrink-0">
-                      {item.step}
-                    </div>
-                    <div className="space-y-1.5">
-                      <h3 className="text-lg sm:text-xl font-black tracking-tight text-foreground">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground font-medium leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
-                </FadeIn>
-              ))}
+            {/* Scroll-Linked 5-Step Process Pipeline */}
+            <div className="lg:col-span-8">
+              <ScrollProcessPipeline steps={HIRE_PROCESS} />
             </div>
 
             {/* Pricing & Ownership Sticky Callouts */}

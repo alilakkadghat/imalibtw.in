@@ -4,6 +4,7 @@ import { animateScroll as scroll } from "react-scroll";
 import { CgMenu } from "react-icons/cg";
 import NavButton from "./NavButton";
 import { ModeToggle } from "@/components/mode-toggle";
+import { SoundToggle } from "@/components/sound-toggle";
 
 export default function NavigationBar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,14 +71,16 @@ export default function NavigationBar() {
           </li>
         </ul>
 
-        {/* Desktop Mode Toggle */}
-        <div className="hidden lg:block">
+        {/* Desktop Sound & Mode Toggles */}
+        <div className="hidden lg:flex items-center gap-2">
+          <SoundToggle />
           <ModeToggle />
         </div>
       </div>
 
-      {/* Mobile Mode Toggle and Menu Trigger */}
-      <div className="flex items-center gap-3 lg:hidden">
+      {/* Mobile Sound, Mode Toggle and Menu Trigger */}
+      <div className="flex items-center gap-2.5 lg:hidden">
+        <SoundToggle />
         <ModeToggle />
         <button
           onClick={toggleMenu}

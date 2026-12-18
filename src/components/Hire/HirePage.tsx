@@ -41,6 +41,17 @@ const PROJECT_TYPES = [
   "Other",
 ];
 
+const BUDGET_CURRENCIES = ["INR", "USD", "EUR", "GBP", "AED"] as const;
+type BudgetCurrency = (typeof BUDGET_CURRENCIES)[number];
+
+const BUDGET_PLACEHOLDERS: Record<BudgetCurrency, string> = {
+  INR: "20k - 30k",
+  USD: "500 - 1,500",
+  EUR: "500 - 1,500",
+  GBP: "400 - 1,200",
+  AED: "2,000 - 5,000",
+};
+
 export default function HirePage() {
   // Hero showcase slider state (only projects with screenshots)
   const showcaseProjects = useMemo(
@@ -68,6 +79,8 @@ export default function HirePage() {
   const [website, setWebsite] = useState("");
   const [phone, setPhone] = useState("");
   const [projectType, setProjectType] = useState("Website / Landing Page");
+  const [budgetCurrency, setBudgetCurrency] = useState<BudgetCurrency>("INR");
+  const [budgetRange, setBudgetRange] = useState("");
   const [details, setDetails] = useState("");
   const [formSubmitted, setFormSubmitted] = useState(false);
 
@@ -143,6 +156,7 @@ export default function HirePage() {
       `Name: ${name.trim()}`,
       organisation.trim() ? `Business / Organisation: ${organisation.trim()}` : null,
       `Project Type: ${projectType}`,
+      budgetRange.trim() ? `Budget: ${budgetCurrency} ${budgetRange.trim()}` : null,
       website.trim() ? `Current Website: ${website.trim()}` : null,
       phone.trim() ? `Phone / WhatsApp: ${phone.trim()}` : null,
       ``,
@@ -850,7 +864,7 @@ export default function HirePage() {
                 >
                   {HIRE_EMAIL}
                 </a>
-                . Usually replies within a few hours.
+                . Usually replies within 2 hours.
               </p>
             </div>
           </FadeIn>
@@ -921,7 +935,7 @@ export default function HirePage() {
                     <div>
                       <div className="font-black text-foreground">I reply</div>
                       <p className="text-xs sm:text-sm text-muted-foreground font-medium">
-                        Usually within a few hours (always within 24 hours).
+                        Usually within 2 hours (always within 24 hours).
                       </p>
                     </div>
                   </div>
@@ -1097,6 +1111,44 @@ export default function HirePage() {
                         </button>
                       );
                     })}
+                  </div>
+                </div>
+
+                {/* Budget (Optional) */}
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="hire-budget"
+                    className="block font-mono text-[11px] font-black uppercase tracking-wider text-foreground"
+                  >
+                    Budget{" "}
+                    <span className="text-muted-foreground font-bold lowercase">
+                      optional
+                    </span>
+                  </label>
+                  <div className="flex gap-2.5">
+                    <select
+                      id="hire-budget-currency"
+                      aria-label="Budget currency"
+                      value={budgetCurrency}
+                      onChange={(e) =>
+                        setBudgetCurrency(e.target.value as BudgetCurrency)
+                      }
+                      className="w-24 sm:w-28 shrink-0 px-3 py-2.5 border-2 border-foreground bg-background text-foreground font-mono text-sm font-black uppercase focus:outline-none focus:ring-2 focus:ring-[#ff6633] cursor-pointer"
+                    >
+                      {BUDGET_CURRENCIES.map((curr) => (
+                        <option key={curr} value={curr}>
+                          {curr}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      id="hire-budget"
+                      type="text"
+                      value={budgetRange}
+                      onChange={(e) => setBudgetRange(e.target.value)}
+                      placeholder={BUDGET_PLACEHOLDERS[budgetCurrency]}
+                      className="flex-1 min-w-0 px-3.5 py-2.5 border-2 border-foreground bg-background text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ff6633]"
+                    />
                   </div>
                 </div>
 

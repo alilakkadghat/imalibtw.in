@@ -77,12 +77,12 @@ export const HIRE_STATS: HireStat[] = [
     label: "students & 50+ committee members served",
   },
   {
-    value: "99.95%",
-    label: "uptime with <50ms backend query latency",
+    value: "< 2 hrs",
+    label: "typical reply time on email & messages",
   },
   {
-    value: "92+",
-    label: "Lighthouse performance score & SEO-ready builds",
+    value: "1–2 wks",
+    label: "typical turnaround for business websites",
   },
 ];
 
@@ -182,17 +182,16 @@ export const HIRE_PROJECTS: HireProject[] = [
 export const HIRE_TESTIMONIALS: HireTestimonial[] = [
   {
     quote:
-      "Your client testimonial goes here — replace this slot in src/data/hireData.ts once you collect feedback on a shipped website, store, or portal.",
-    author: "CLIENT NAME",
-    role: "FOUNDER / ROLE · COMPANY (PLACEHOLDER)",
-    isPlaceholder: true,
+      "Ali understood our requirements quickly and translated a complex, manual workflow into a well-structured digital platform. His attention to detail, clear communication, and ability to deliver a functional solution within a tight timeline made the entire development process seamless.",
+    author: "FOUNDATION REPRESENTATIVE",
+    role: "PROJECT STAKEHOLDER · SAMTA FOUNDATION",
   },
   {
     quote:
-      "Second testimonial slot — highlight delivery speed, mobile responsiveness, clear communication, or how smoothly launch day went.",
-    author: "COMMITTEE OR BRAND LEAD",
-    role: "ORGANISATION (PLACEHOLDER)",
-    isPlaceholder: true,
+      "Working with Ali made building and managing our technical platforms significantly easier. From event management systems to internal tools, he consistently brought strong technical execution, creative problem-solving, and a genuine sense of ownership to every project.",
+    author: "ACM COMMITTEE MEMBER",
+    role: "STUDENT LEADERSHIP · MPSTME ACM",
+    siteUrl: "https://tech-hub.mpstmeacm.com/",
   },
 ];
 

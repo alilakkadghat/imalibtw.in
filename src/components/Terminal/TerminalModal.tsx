@@ -42,7 +42,7 @@ export default function TerminalModal() {
   }, [history, isOpen]);
 
   const handleCommand = (rawCmd: string) => {
-    const cmd = rawCmd.trim().toLowerCase();
+    const cmd = rawCmd.trim().toLowerCase().replace(/\s+/g, " ");
     if (!cmd) return;
 
     setCommandHistory((prev) => [...prev, rawCmd.trim()]);
@@ -161,6 +161,15 @@ export default function TerminalModal() {
             <p className="text-emerald-400 font-bold">Get in Touch:</p>
             <p>Email: <a href="mailto:ali280306@gmail.com" className="text-emerald-300 underline">ali280306@gmail.com</a></p>
           </div>
+        );
+        break;
+
+      case "git clone contact-info":
+        navigator.clipboard?.writeText("ali280306@gmail.com").catch(() => {});
+        output = (
+          <p className="text-emerald-400 text-xs font-bold">
+            Email copied successfully
+          </p>
         );
         break;
 

@@ -281,6 +281,59 @@ export function AutoBlogMockup({ post }: { post: BlogPost }) {
   );
 }
 
+export function TerminalPortfolioMockup() {
+  return (
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+      {/* Left Text Block */}
+      <div className="flex-1 space-y-2">
+        <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
+          SYSTEMS · SSH TUI
+        </div>
+        <div className="text-lg sm:text-xl font-black text-foreground leading-tight">
+          SSH Portfolio <span className="text-[#ff6633]">Server</span>
+        </div>
+        <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-snug line-clamp-3 font-medium">
+          Go, Charm Wish &amp; Bubble Tea TUI deployed on AWS EC2 + Docker via Cloudflare DNS.
+        </p>
+      </div>
+
+      {/* Right Cyber-Cyan SSH Terminal Card */}
+      <div className="w-36 sm:w-44 h-44 bg-[#0b0e14] text-zinc-100 border-2 border-foreground rounded-xl p-2.5 flex flex-col justify-between shadow-[4px_4px_0px_0px_var(--foreground)] relative shrink-0">
+        <div className="flex items-center justify-between text-[7.5px] text-zinc-400 font-bold border-b border-zinc-700/70 pb-1">
+          <span className="text-cyan-400 truncate">sh.imalibtw.in</span>
+          <span className="text-emerald-400 font-black flex items-center gap-1 shrink-0">
+            <span className="size-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            SSH :22
+          </span>
+        </div>
+
+        {/* Terminal Content */}
+        <div className="flex flex-col justify-center my-auto py-1 space-y-1.5">
+          <div className="text-[8px] text-zinc-400 truncate">
+            <span className="text-emerald-400">$</span> ssh sh.imalibtw.in
+          </div>
+          <div className="text-[11px] font-black tracking-widest text-cyan-400 leading-none">
+            IMALIBTW
+          </div>
+          <div className="flex flex-wrap gap-1 pt-0.5">
+            <span className="text-[7px] bg-cyan-400/15 text-cyan-300 border border-cyan-400/40 px-1 py-0.2 rounded font-bold uppercase">
+              GO · WISH
+            </span>
+            <span className="text-[7px] bg-[#ff6633]/20 text-[#ff6633] border border-[#ff6633]/40 px-1 py-0.2 rounded font-bold uppercase">
+              EC2
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[7px] text-zinc-400 font-bold border-t border-zinc-700/70 pt-1">
+          <span>SQLite + AI</span>
+          <span className="text-emerald-400 font-black">LIVE</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Universal Mockup Dispatcher:
  * Intelligently picks the specialized mockup or automatically generates one from frontmatter.
@@ -292,6 +345,10 @@ export function BlogCardMockup({ post }: { post: BlogPost }) {
 
   if (post.mockupType === "seo" || post.slug.includes("seo")) {
     return <SeoMockup />;
+  }
+
+  if (post.mockupType === "terminal-portfolio") {
+    return <TerminalPortfolioMockup />;
   }
 
   if (post.mockupType === "ticket") {

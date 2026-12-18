@@ -22,6 +22,7 @@ Aliasgar Lakkadghat is a software engineer based in Mumbai, India. He currently 
 ## Featured Projects
 - **ACM Tech Hub 1.0**: Technical committee operating system for attendance, mentorship, task management, collaboration, meetings, and AI-powered workflows. (https://tech-hub.mpstmeacm.com/)
 - **MerchID**: QR-powered digital identity platform for committee members with live theme engines, dynamic 307 redirects, and privacy-first analytics. (https://member.mpstmeacm.com/)
+- **certs.mpst.me**: Certificate portal for large ACM MPSTME campus events featuring role-based access, bulk generation, multi-stage email delivery with retries, and Redis rate limiting. (https://certs.mpst.me/)
 - **CareerOrbit**: AI-powered placement intelligence platform analyzing resumes and skills with Three.js visualizations. (https://careerorbit.imalibtw.in/)
 - **Walmart Data Engineering Pipeline**: Medallion architecture analytics engineering platform utilizing Databricks, dbt, Airflow, and Power BI.
 - **WhatsApp RAG Bot**: Retrieval-augmented conversational assistant connecting knowledge bases with WhatsApp.

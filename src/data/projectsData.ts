@@ -124,6 +124,55 @@ export const projectsData: Project[] = [
     closingStatement: "The QR code is the interface. The real product is the identity system behind it."
   },
   {
+    slug: "certs-portal",
+    title: "certs.mpst.me",
+    subtitle: "Certificate Portal for Large Campus Events",
+    homepageDescription: "Certificate portal for large campus events. Organisers get role-based access, bulk generation, and multi-stage email delivery with Redis rate limiting on sends.",
+    role: "Developer · ACM MPSTME",
+    year: "2026",
+    status: "In active use",
+    stack: ["Next.js", "Node.js", "PostgreSQL", "Drizzle", "Redis"],
+    stackDisplay: "Next.js · Node.js · PostgreSQL · Drizzle · Redis",
+    demoLink: "https://certs.mpst.me/",
+    image: "/projects/certs.jpg",
+    introduction: [
+      "Large campus events used to issue certificates by hand. It was slow, mistakes slipped through, and nobody could reliably check who had received what.",
+      "certs.mpst.me is a certificate portal built for ACM MPSTME campus events — giving organisers role-based access, bulk certificate generation, digital verification, and a reliable multi-stage email delivery pipeline."
+    ],
+    whatItDoes: [
+      {
+        title: "Role-based organiser access",
+        description: "organisers log in with scoped permissions to manage events, participant lists, and certificate issuance."
+      },
+      {
+        title: "Bulk certificate generation",
+        description: "generates personalised certificates for large participant cohorts automatically without manual editing."
+      },
+      {
+        title: "Multi-stage email delivery",
+        description: "sends certificates through a staged delivery pipeline with automatic retries for failed sends."
+      },
+      {
+        title: "Redis rate limiting",
+        description: "Redis-backed throttling prevents the mail provider from rate-limiting or blocking large event sends."
+      },
+      {
+        title: "Digitally verified certificates",
+        description: "each issued certificate includes a unique verification code, download option, and shareable verification view."
+      },
+      {
+        title: "Delivery tracking & auditability",
+        description: "PostgreSQL and Drizzle persist issuance records so organisers can verify exactly who received what."
+      }
+    ],
+    thePartThatMatters: [
+      "Generating a PDF or image for one participant is easy. Generating and emailing hundreds of certificates for a flagship campus event without getting throttled or losing track of failures is the real systems problem.",
+      "By combining a multi-stage email pipeline with retries and Redis-backed rate limiting, large sends complete reliably without overwhelming the mail provider.",
+      "Organisers get full visibility into issuance status, and participants get a clean, digitally authenticated certificate they can verify and share."
+    ],
+    closingStatement: "Issuing certificates at campus scale shouldn't require a weekend of manual spreadsheets and broken emails."
+  },
+  {
     slug: "careerorbit",
     title: "CareerOrbit",
     subtitle: "AI-Powered Placement Intelligence Platform",

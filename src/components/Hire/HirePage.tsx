@@ -150,8 +150,7 @@ export default function HirePage() {
   const handleProjectSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `Project Enquiry: ${projectType} — ${name.trim() || "New Client"}${
-        organisation.trim() ? ` (${organisation.trim()})` : ""
+      `Project Enquiry: ${projectType} — ${name.trim() || "New Client"}${organisation.trim() ? ` (${organisation.trim()})` : ""
       }`
     );
 
@@ -446,19 +445,17 @@ export default function HirePage() {
                     key={category}
                     type="button"
                     onClick={() => setSelectedCategory(category)}
-                    className={`inline-flex items-center gap-2 px-3.5 py-2 border-2 border-foreground text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
-                      isActive
+                    className={`inline-flex items-center gap-2 px-3.5 py-2 border-2 border-foreground text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${isActive
                         ? "bg-foreground text-background shadow-[3px_3px_0px_0px_#ff6633]"
                         : "bg-card text-foreground hover:bg-foreground/10 shadow-[2px_2px_0px_0px_var(--foreground)]"
-                    }`}
+                      }`}
                   >
                     <span>{category}</span>
                     <span
-                      className={`px-1.5 py-0.5 text-[10px] border ${
-                        isActive
+                      className={`px-1.5 py-0.5 text-[10px] border ${isActive
                           ? "border-background/40 bg-background/15 text-background"
                           : "border-foreground/30 bg-background text-muted-foreground"
-                      }`}
+                        }`}
                     >
                       {categoryCounts[category]}
                     </span>
@@ -1048,11 +1045,10 @@ export default function HirePage() {
                           key={type}
                           type="button"
                           onClick={() => setProjectType(type)}
-                          className={`px-3 py-1.5 border-2 border-foreground font-mono text-[11px] font-black uppercase transition-all cursor-pointer ${
-                            active
+                          className={`px-3 py-1.5 border-2 border-foreground font-mono text-[11px] font-black uppercase transition-all cursor-pointer ${active
                               ? "bg-[#ff6633] text-black shadow-[2px_2px_0px_0px_var(--foreground)]"
                               : "bg-background text-foreground hover:bg-foreground/10"
-                          }`}
+                            }`}
                         >
                           {type}
                         </button>

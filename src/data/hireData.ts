@@ -69,7 +69,7 @@ export const HIRE_CATEGORIES: HireCategory[] = [
 
 export const HIRE_STATS: HireStat[] = [
   {
-    value: "6+",
+    value: "7+",
     label: "sites, portals & AI systems built and shipped",
   },
   {
@@ -118,6 +118,22 @@ export const HIRE_PROJECTS: HireProject[] = [
     liveLabel: "member.mpstmeacm.com",
     caseStudyPath: "/projects/merchid",
     image: "/projects/merchid.png",
+  },
+  {
+    slug: "certs-portal",
+    title: "certs.mpst.me",
+    eyebrow: "CAMPUS CERTIFICATE PORTAL · ACM MPSTME",
+    year: "2026",
+    description:
+      "Certificate portal for large campus events: role-based organiser access, bulk certificate generation, digital verification, and a multi-stage email pipeline with retries and Redis rate limiting.",
+    highlight: "Bulk generation · Multi-stage email retries · Redis rate limiting",
+    category: "Events & Communities",
+    tags: ["Web App", "Bulk Mail", "Redis", "PostgreSQL"],
+    builtWith: "ACM MPSTME · Next.js · Node.js · PostgreSQL · Drizzle · Redis",
+    liveUrl: "https://certs.mpst.me/",
+    liveLabel: "certs.mpst.me",
+    caseStudyPath: "/projects/certs-portal",
+    image: "/projects/certs.jpg",
   },
   {
     slug: "careerorbit",

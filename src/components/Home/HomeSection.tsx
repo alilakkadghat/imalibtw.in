@@ -1,4 +1,6 @@
 import { Link } from "react-scroll";
+import { Link as RouterLink } from "react-router-dom";
+import { FiArrowRight } from "react-icons/fi";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { AiFillGithub } from "react-icons/ai";
 import { FaLinkedin } from "react-icons/fa";
@@ -70,7 +72,21 @@ export default function Home() {
                 </p>
 
                 {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 pt-1 w-full font-mono">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3.5 pt-1 w-full font-mono">
+                  <RouterLink
+                    to="/hire"
+                    className="group relative overflow-hidden w-full sm:w-auto cursor-pointer border-3 border-foreground bg-[#ff6633] text-black text-xs sm:text-sm font-black uppercase tracking-wider px-7 py-3 rounded-none shadow-[5px_5px_0px_0px_var(--foreground)] hover:bg-foreground hover:text-background hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0px_0px_#ff6633] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all text-center flex items-center justify-center gap-2.5"
+                  >
+                    {/* Mobile-only diagonal sheen sweep */}
+                    <span
+                      aria-hidden="true"
+                      className="hire-sheen-mobile pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+                    />
+                    <span className="size-2 rounded-full bg-black group-hover:bg-[#ff6633] animate-pulse shrink-0 relative z-10" />
+                    <span className="relative z-10">Hire Me</span>
+                    <FiArrowRight className="hire-arrow-mobile size-4 shrink-0 relative z-10 transition-transform group-hover:translate-x-1" />
+                  </RouterLink>
+
                   <Link
                     to="projects"
                     smooth={true}

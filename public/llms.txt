@@ -29,6 +29,7 @@ Aliasgar Lakkadghat is a software engineer based in Mumbai, India. He currently 
 - **Spider-Man 3D WebVerse**: Browser-based 3D WebGL interactive multiverse experience with DualSense controller support. (https://webverse.imalibtw.in/)
 
 ## Engineering Articles
+- **Gateway-Free UPI Checkout: Automated Event Payments Without Fees or KYC**: https://www.imalibtw.in/writing/gateway-free-upi-checkout
 - **Serving an Interactive Portfolio Over SSH: From Go & Bubble Tea to Docker, AWS EC2, and Cloudflare**: https://www.imalibtw.in/writing/serving-interactive-portfolio-over-ssh
 - **Demystifying Modern Web SEO: From Canonicals to llms.txt and Rich Schemas**: https://www.imalibtw.in/writing/demystifying-modern-web-seo
 - **MerchID: Building a QR-Powered Digital Identity Platform for Committee Members**: https://www.imalibtw.in/writing/merchid-qr-identity-platform

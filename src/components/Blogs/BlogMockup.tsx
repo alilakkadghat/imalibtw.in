@@ -334,6 +334,62 @@ export function TerminalPortfolioMockup() {
   );
 }
 
+export function UpiCheckoutMockup() {
+  return (
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+      {/* Left Text Block */}
+      <div className="flex-1 space-y-2">
+        <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
+          FULL-STACK · PAYMENTS
+        </div>
+        <div className="text-lg sm:text-xl font-black text-foreground leading-tight">
+          Gateway-Free <span className="text-[#ff6633]">UPI</span>
+        </div>
+        <p className="text-[10px] sm:text-[11px] text-muted-foreground leading-snug line-clamp-3 font-medium">
+          Zero-fee self-verifying UPI checkout using Google Sheets, Apps Script &amp; paisa order IDs.
+        </p>
+      </div>
+
+      {/* Right UPI Checkout QR Card */}
+      <div className="w-36 sm:w-44 h-44 bg-card border-2 border-foreground rounded-xl p-2.5 flex flex-col justify-between shadow-[4px_4px_0px_0px_var(--foreground)] relative shrink-0">
+        <div className="flex items-center justify-between text-[7.5px] text-muted-foreground font-bold border-b border-foreground/15 pb-1">
+          <span>UPI CHECKOUT</span>
+          <span className="text-emerald-600 dark:text-emerald-400 font-black flex items-center gap-1 shrink-0">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            ₹0 FEE
+          </span>
+        </div>
+
+        {/* Amount & Order Match */}
+        <div className="flex flex-col items-center justify-center my-auto py-1 space-y-1">
+          <div className="text-base sm:text-lg font-black text-foreground tracking-tight">
+            ₹199.<span className="text-[#ff6633]">47</span>
+          </div>
+          <div className="text-[7.5px] text-muted-foreground font-bold uppercase tracking-wider">
+            Paisa Order Token
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-1 pt-0.5">
+            <span className="text-[7px] bg-[#ff6633]/15 text-[#ff6633] border border-[#ff6633]/30 px-1 py-0.2 rounded font-bold uppercase">
+              SHEETS
+            </span>
+            <span className="text-[7px] bg-foreground/10 text-foreground border border-foreground/20 px-1 py-0.2 rounded font-bold uppercase">
+              DKIM
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between text-[7px] text-muted-foreground font-bold border-t border-foreground/10 pt-1">
+          <span>UTR Match</span>
+          <span className="text-emerald-600 dark:text-emerald-400 font-black flex items-center gap-0.5">
+            <FiCheckCircle className="size-2.5" />
+            PAID
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Universal Mockup Dispatcher:
  * Intelligently picks the specialized mockup or automatically generates one from frontmatter.
@@ -349,6 +405,10 @@ export function BlogCardMockup({ post }: { post: BlogPost }) {
 
   if (post.mockupType === "terminal-portfolio") {
     return <TerminalPortfolioMockup />;
+  }
+
+  if (post.mockupType === "upicheckout") {
+    return <UpiCheckoutMockup />;
   }
 
   if (post.mockupType === "ticket") {

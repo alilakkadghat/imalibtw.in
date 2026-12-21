@@ -14,7 +14,7 @@ At first, I tinkered with the usual workarounds. Traditional gateways like Razor
 
 Then it clicked: UPI already settles money instantly to any personal or committee VPA for free. The only missing piece a payment gateway actually provides is **automatic reconciliation** — knowing *which* payment belongs to *which* student. And you can build that entire verification layer for ₹0 using nothing but **Google Sheets, Google Apps Script, and Gmail**.
 
-![Gateway-Free UPI Checkout Form](/projects/upi-checkout.png)
+![Gateway-Free UPI Checkout Form](/projects/checkout-flow.gif)
 
 ---
 

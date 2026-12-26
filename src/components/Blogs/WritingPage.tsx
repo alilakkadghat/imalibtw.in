@@ -88,8 +88,8 @@ export default function WritingPage() {
                 className="group block bg-card border-3 border-foreground p-6 sm:p-8 shadow-[6px_6px_0px_0px_var(--foreground)] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0px_0px_var(--foreground)] active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-200"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-                  <div className="space-y-2.5 flex-1">
-                    <div className="flex items-center gap-3 font-mono text-xs">
+                  <div className="space-y-2.5 flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
                       <span className="font-black text-[#ff6633] uppercase">
                         {post.tag}
                       </span>

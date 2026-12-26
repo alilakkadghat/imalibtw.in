@@ -99,7 +99,7 @@ export default function BlogPostPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-24 pb-20">
+    <div className="min-h-screen bg-background text-foreground pt-24 pb-20 overflow-x-hidden">
       <SEO
         title={`${post.title} | Aliasgar Lakkadghat`}
         description={post.description}
@@ -109,7 +109,7 @@ export default function BlogPostPage() {
         publishedTime={post.date}
         schema={articleSchema}
       />
-      <article className="max-w-3xl mx-auto px-6 sm:px-8">
+      <article className="max-w-3xl mx-auto px-4 sm:px-8">
         
         {/* Back Link */}
         <FadeIn>
@@ -133,12 +133,12 @@ export default function BlogPostPage() {
             </div>
 
             {/* Title */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-[1.15]">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-foreground leading-[1.15] break-words">
               {post.title}
             </h1>
 
             {/* Metadata bar */}
-            <div className="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs sm:text-sm text-muted-foreground border-b-2 border-dashed border-foreground/15 pb-6">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-2 font-mono text-xs sm:text-sm text-muted-foreground border-b-2 border-dashed border-foreground/15 pb-6">
               <span className="flex items-center gap-1.5 font-bold text-foreground">
                 <FiUser className="size-3.5 text-[#ff6633]" />
                 {post.author}
@@ -174,7 +174,7 @@ export default function BlogPostPage() {
                   // Check if this is the first paragraph to give it the stylized Drop Cap from reference image
                   return (
                     <p
-                      className="text-muted-foreground leading-relaxed text-base sm:text-lg mb-6 first-of-type:first-letter:text-5xl first-of-type:first-letter:font-serif first-of-type:first-letter:font-bold first-of-type:first-letter:text-[#ff6633] first-of-type:first-letter:float-left first-of-type:first-letter:mr-3 first-of-type:first-letter:leading-none first-of-type:first-letter:select-none"
+                      className="text-muted-foreground leading-relaxed text-[15px] sm:text-lg mb-6 break-words first-of-type:first-letter:text-4xl sm:first-of-type:first-letter:text-5xl first-of-type:first-letter:font-serif first-of-type:first-letter:font-bold first-of-type:first-letter:text-[#ff6633] first-of-type:first-letter:float-left first-of-type:first-letter:mr-2.5 sm:first-of-type:first-letter:mr-3 first-of-type:first-letter:leading-none first-of-type:first-letter:select-none"
                       {...props}
                     >
                       {children}
@@ -183,53 +183,116 @@ export default function BlogPostPage() {
                 },
                 h2: ({ node, children, ...props }) => (
                   <h2
-                    className="text-2xl sm:text-3xl font-black tracking-tight text-foreground mt-12 mb-4 pt-4 border-t-2 border-dashed border-foreground/15 font-mono uppercase"
+                    className="text-xl sm:text-3xl font-black tracking-tight text-foreground mt-12 mb-4 pt-4 border-t-2 border-dashed border-foreground/15 font-mono uppercase break-words"
                     {...props}
                   >
                     {children}
                   </h2>
                 ),
                 h3: ({ node, children, ...props }) => (
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3" {...props}>
+                  <h3 className="text-lg sm:text-2xl font-bold tracking-tight text-foreground mt-8 mb-3 break-words" {...props}>
                     {children}
                   </h3>
                 ),
+                hr: ({ node, ...props }) => (
+                  <hr className="my-10 border-t-2 border-dashed border-foreground/20" {...props} />
+                ),
                 ul: ({ node, children, ...props }) => (
-                  <ul className="space-y-2 my-6 list-none pl-2" {...props}>
+                  <ul className="space-y-2.5 my-6 list-none pl-1 sm:pl-2" {...props}>
                     {children}
                   </ul>
                 ),
                 ol: ({ node, children, ...props }) => (
-                  <ol className="space-y-2 my-6 list-decimal pl-6 text-muted-foreground" {...props}>
+                  <ol className="space-y-2.5 my-6 list-decimal pl-5 sm:pl-6 text-muted-foreground" {...props}>
                     {children}
                   </ol>
                 ),
                 li: ({ node, children, ...props }) => (
-                  <li className="flex items-start gap-2.5 text-muted-foreground text-base sm:text-lg" {...props}>
-                    <span className="text-[#ff6633] font-mono font-black mt-1 select-none">▸</span>
-                    <span>{children}</span>
+                  <li className="flex items-start gap-2.5 text-muted-foreground text-[15px] sm:text-lg min-w-0" {...props}>
+                    <span className="text-[#ff6633] font-mono font-black mt-1 select-none shrink-0">▸</span>
+                    <span className="min-w-0 flex-1 break-words">{children}</span>
                   </li>
                 ),
                 blockquote: ({ node, children, ...props }) => (
                   <blockquote
-                    className="border-l-4 border-[#ff6633] bg-card p-4 sm:p-5 my-6 italic text-foreground font-medium shadow-[3px_3px_0px_0px_var(--foreground)]"
+                    className="border-l-4 border-[#ff6633] bg-card p-4 sm:p-5 my-6 italic text-foreground font-medium shadow-[3px_3px_0px_0px_var(--foreground)] break-words"
                     {...props}
                   >
                     {children}
                   </blockquote>
                 ),
+                table: ({ node, children, ...props }) => (
+                  <div className="my-6 w-full max-w-full overflow-x-auto border-2 border-foreground bg-card shadow-[4px_4px_0px_0px_var(--foreground)]">
+                    <table className="w-full min-w-[480px] text-left border-collapse font-mono text-xs sm:text-sm" {...props}>
+                      {children}
+                    </table>
+                  </div>
+                ),
+                thead: ({ node, children, ...props }) => (
+                  <thead className="bg-foreground text-background uppercase tracking-wider" {...props}>
+                    {children}
+                  </thead>
+                ),
+                tbody: ({ node, children, ...props }) => (
+                  <tbody className="divide-y divide-foreground/15" {...props}>
+                    {children}
+                  </tbody>
+                ),
+                th: ({ node, children, ...props }) => (
+                  <th className="px-3 sm:px-4 py-2.5 font-black whitespace-nowrap" {...props}>
+                    {children}
+                  </th>
+                ),
+                td: ({ node, children, ...props }) => (
+                  <td className="px-3 sm:px-4 py-2.5 text-muted-foreground align-top break-words" {...props}>
+                    {children}
+                  </td>
+                ),
+                pre: ({ node, children, ...props }: any) => {
+                  const childEl: any = Array.isArray(children) ? children[0] : children;
+                  const className: string = childEl?.props?.className || "";
+                  const rawCode = String(childEl?.props?.children || "");
+                  const langMatch = /language-([^\s]+)/.exec(className);
+                  const isDiagram = /[┌┐└┘├┤┬┴┼─│▼▲►◄→←]/.test(rawCode);
+                  const label = langMatch
+                    ? langMatch[1].toUpperCase()
+                    : isDiagram
+                    ? "FLOW DIAGRAM"
+                    : "CODE";
+
+                  return (
+                    <div className="my-6 w-full max-w-full border-2 border-foreground bg-[#0f1012] text-zinc-100 shadow-[4px_4px_0px_0px_var(--foreground)] overflow-hidden">
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-[#181a1f] border-b border-zinc-700/80 font-mono text-[10px] font-bold uppercase tracking-widest text-zinc-400 select-none">
+                        <span className={isDiagram && !langMatch ? "text-[#ff6633]" : "text-zinc-300"}>
+                          {label}
+                        </span>
+                        <span className="sm:hidden text-zinc-400">
+                          ← Swipe →
+                        </span>
+                      </div>
+                      <pre
+                        className="p-3.5 sm:p-4 overflow-x-auto font-mono text-[11px] sm:text-xs md:text-sm leading-relaxed text-zinc-100 [&>code]:bg-transparent [&>code]:border-0 [&>code]:p-0 [&>code]:text-inherit [&>code]:rounded-none [&>code]:whitespace-pre [&>code]:block [&>code]:break-normal"
+                        {...props}
+                      >
+                        {children}
+                      </pre>
+                    </div>
+                  );
+                },
                 code: ({ node, className, children, ...props }: any) => {
-                  const isInline = !className;
-                  return isInline ? (
-                    <code className="px-1.5 py-0.5 rounded bg-muted text-[#ff6633] font-mono text-sm border border-foreground/20" {...props}>
+                  const text = String(children);
+                  const isBlock = Boolean(className) || text.includes("\n");
+                  return isBlock ? (
+                    <code className={className} {...props}>
                       {children}
                     </code>
                   ) : (
-                    <div className="my-6 rounded-none border-2 border-foreground bg-[#0f1012] text-zinc-100 p-4 font-mono text-xs sm:text-sm overflow-x-auto shadow-[4px_4px_0px_0px_var(--foreground)]">
-                      <code className="block whitespace-pre" {...props}>
-                        {children}
-                      </code>
-                    </div>
+                    <code
+                      className="px-1.5 py-0.5 rounded bg-muted text-[#ff6633] font-mono text-[0.85em] border border-foreground/20 break-words"
+                      {...props}
+                    >
+                      {children}
+                    </code>
                   );
                 },
                 a: ({ node, children, href, ...props }) => (
@@ -237,7 +300,7 @@ export default function BlogPostPage() {
                     href={href}
                     target={href?.startsWith("http") ? "_blank" : "_self"}
                     rel="noopener noreferrer"
-                    className="text-[#ff6633] underline underline-offset-4 decoration-2 font-bold hover:bg-[#ff6633] hover:text-black px-0.5 transition-all"
+                    className="text-[#ff6633] underline underline-offset-4 decoration-2 font-bold hover:bg-[#ff6633] hover:text-black px-0.5 transition-all break-words"
                     {...props}
                   >
                     {children}

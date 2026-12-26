@@ -102,9 +102,9 @@ export function TicketMockup() {
 
 export function MerchIDMockup() {
   return (
-    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-3 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
       {/* Left Text Block */}
-      <div className="flex-1 space-y-2">
+      <div className="flex-1 min-w-0 space-y-2">
         <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
           FULL-STACK · IDENTITY
         </div>
@@ -147,9 +147,9 @@ export function MerchIDMockup() {
 
 export function SeoMockup() {
   return (
-    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-3 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
       {/* Left Text Block */}
-      <div className="flex-1 space-y-2">
+      <div className="flex-1 min-w-0 space-y-2">
         <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
           SEARCH · INFRASTRUCTURE
         </div>
@@ -226,9 +226,9 @@ export function AutoBlogMockup({ post }: { post: BlogPost }) {
   const statusText = post.mockupStatus || `imalibtw.in/writing/${post.slug}`;
 
   return (
-    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-3 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
       {/* Left Text Block */}
-      <div className="flex-1 space-y-2">
+      <div className="flex-1 min-w-0 space-y-2">
         <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
           {leftTag}
         </div>
@@ -283,9 +283,9 @@ export function AutoBlogMockup({ post }: { post: BlogPost }) {
 
 export function TerminalPortfolioMockup() {
   return (
-    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-3 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
       {/* Left Text Block */}
-      <div className="flex-1 space-y-2">
+      <div className="flex-1 min-w-0 space-y-2">
         <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
           SYSTEMS · SSH TUI
         </div>
@@ -336,9 +336,9 @@ export function TerminalPortfolioMockup() {
 
 export function UpiCheckoutMockup() {
   return (
-    <div className="w-full h-48 sm:h-56 bg-muted/40 p-4 sm:p-5 flex items-center justify-between gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
+    <div className="w-full h-48 sm:h-56 bg-muted/40 p-3 sm:p-5 flex items-center justify-between gap-3 sm:gap-4 text-foreground font-mono select-none border-b-3 border-foreground overflow-hidden">
       {/* Left Text Block */}
-      <div className="flex-1 space-y-2">
+      <div className="flex-1 min-w-0 space-y-2">
         <div className="text-[10px] text-[#ff6633] font-black tracking-widest uppercase">
           FULL-STACK · PAYMENTS
         </div>
